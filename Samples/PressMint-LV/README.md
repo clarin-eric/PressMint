@@ -1,6 +1,6 @@
 ## Initial TEI sample — 2026-12-04
 
-PressMint-LV is the Latvian contribution to the CLARIN PressMint project, prepared by the National Library of Latvia (NLL; Latvijas Nacionālā bibliotēka). The corpus is based on the digitized historical daily newspaper *Jaunākās Ziņas* (1911–1940), available through the library's [Periodika portal](https://periodika.lndb.lv/#periodicalItem:1330).
+PressMint-LV is the Latvian contribution to the CLARIN PressMint project, prepared by the National Library of Latvia (NLL; Latvijas Nacionālā bibliotēka). The Institute of Mathematics and Computer Science, University of Latvia (LUMII), contributed to the project's OCR infrastructure by providing a 192-core server for Tesseract processing. The corpus is based on the digitized historical daily newspaper *Jaunākās Ziņas* (1911–1940), available through the library's [Periodika portal](https://periodika.lndb.lv/#periodicalItem:1330).
 
 This initial, unannotated TEI sample contains eleven newspaper issues from five representative years (1911, 1920, 1928, 1936 and 1937), covering different historical orthographies, typographic conventions and digitization workflows.
 
