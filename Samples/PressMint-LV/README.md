@@ -79,3 +79,21 @@ payload = {
     "messages": messages,
 }
 ```
+
+## Initial TEI sample — 2026-12-04
+
+The initial PressMint-LV TEI sample comprises eleven issues of the historical Latvian newspaper *Jaunākās Ziņas*, selected from 1911, 1920, 1928, 1936 and 1937.
+
+The sample contains 330,237 words and 3,689 paragraphs, according to the corpus metadata.
+
+The TEI documents were generated from selected ALTO XML and METS XML sources together with accompanying descriptive metadata.
+
+Unlike the earlier experimental multimodal LLM-based correction workflow described in this README, the present TEI sample uses a deterministic, rules-based OCR correction and historical Latvian orthographic modernization pipeline. The transformations include Unicode normalization, dehyphenation, normalization of historical characters and orthographic patterns, and correction of selected recurring OCR errors.
+
+The original ALTO XML sources are retained separately and remain unmodified.
+
+Linguistic annotation, OCR witness fusion and facsimile integration are not included in this initial TEI submission. Residual OCR errors and limitations in structural reconstruction remain.
+
+The sample has been validated against the PressMint Relax NG schema, content validation and reference validation toolchain.
+
+The TEI sample is made available under the Creative Commons Attribution 4.0 International (CC BY 4.0) licence.
