@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<teiCorpus xmlns="http://www.tei-c.org/ns/1.0" xml:id="PressMint-ES-CM" xml:lang="es">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="es" type="main">Corpus de prensa histórica española PressMint-ES-CM [PressMint SAMPLE]</title>
+        <title xml:lang="en" type="main">Spanish historical newspaper corpus PressMint-ES-CM [PressMint SAMPLE]</title>
+      </titleStmt>
+      <publicationStmt>
+        <p xml:lang="en">Initial review sample prepared within the CLARIAH-CM project. Publication and reuse conditions are subject to verification.</p>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title level="j">Estampa</title>
+          <publisher>Sucesores de Rivadeneyra</publisher>
+          <pubPlace>Madrid</pubPlace>
+          <date when="1928-01-03">3 January 1928</date>
+          <biblScope unit="issue">1</biblScope>
+          <biblScope unit="page" from="1" to="3">1–3</biblScope>
+          <idno type="URI">https://datos.bne.es/edicion/a7482064.html</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <correction>
+          <p xml:lang="en">The transcription is taken from the supplied Transkribus PAGE XML. Original OCR line strings are retained without silent correction.</p>
+        </correction>
+        <normalization>
+          <p xml:lang="en">No spelling or punctuation normalization is applied to the OCR line strings in this initial sample.</p>
+        </normalization>
+        <segmentation>
+          <p xml:lang="en">The sample consists of three individual TEI page documents. Editorial segmentation into headings, articles and paragraphs is provisional and subject to review.</p>
+        </segmentation>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <settingDesc>
+        <setting>
+          <date when="1928-01-03">3 January 1928</date>
+        </setting>
+      </settingDesc>
+      <langUsage>
+        <language ident="es" xml:lang="en">Spanish</language>
+        <language ident="es" xml:lang="es">Español</language>
+      </langUsage>
+    </profileDesc>
+  </teiHeader>
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1928/PressMint-ES-CM_1928-01-03-ESTAMPA-p1.xml"/>
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1928/PressMint-ES-CM_1928-01-03-ESTAMPA-p2.xml"/>
+  <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1928/PressMint-ES-CM_1928-01-03-ESTAMPA-p3.xml"/>
+</teiCorpus>
