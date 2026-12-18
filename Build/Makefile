@@ -11,10 +11,10 @@ export PATH := $(abspath $(VENV_DIR)/bin):$(PATH)
 
 ### COMPLETE SET OF CORPORA
 CORPORA=AT BG CZ ES ES-GA ES-MD ES-PV FI FR GB GR HU IS IT-BZ LV NL PL PT SI UA ZA
-CORPORA=AT
+CORPORA=PL AT SI
 
 # Used in targets that run only on one corpus
-CORPUS=AT
+CORPUS=PL
 
 # Version number and PID of next PressMint release
 VERSION = 1.0
@@ -159,6 +159,25 @@ FINALIZE = perl ../Scripts/pressmint2distro.pl -version ${VERSION} -teihandle ${
 ### For real
 nohup: $(LOGS)
 	nice nohup time make all > $(LOGS)/PressMint.log &
+
+## slurm-all: run "make all" as one slurm job (sbatch --wrap), log in Logs/slurm/all_<JOBID>.out/.err
+## e.g. make slurm-all CORPORA=CZ JAVA-MEMORY=1500
+## slurm memory = JAVA-MEMORY (GB), cpus = THREADS
+## perlbrew (PERLBREW-ROOT, PERLBREW-PERL) is initialized in the job before make
+SLURM-PARTITION = cpu-troja,cpu-ms
+PERLBREW-ROOT = $(HOME)/perl5/perlbrew
+PERLBREW-PERL = pressmint
+slurm-all: $(LOGS)
+	mkdir -p $(LOGS)/slurm
+	sbatch --job-name=PressMint.all \
+	       --export=ALL \
+	       --partition=$(SLURM-PARTITION) \
+	       --gres=none \
+	       --cpus-per-task=$(THREADS) \
+	       --mem=$(JAVA-MEMORY)G \
+	       --output=$(LOGS)/slurm/all_%j.out \
+	       --error=$(LOGS)/slurm/all_%j.err \
+	       --wrap="bash -c 'export PERLBREW_ROOT=$(PERLBREW-ROOT) && source $(PERLBREW-ROOT)/etc/bashrc && perlbrew use $(PERLBREW-PERL) && make all CORPORA=\"$(CORPORA)\" JAVA-MEMORY=$(JAVA-MEMORY) THREADS=$(THREADS)'"
 all:	final join-verts pack
 xall:	final join-verts pack
 
