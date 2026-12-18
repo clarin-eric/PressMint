@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8'?>
+<teiCorpus xmlns="http://www.tei-c.org/ns/1.0" xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="PressMint-LV" xml:lang="lv">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="lv">Latviešu vēsturiskās preses korpuss PressMint-LV [PressMint SAMPLE]</title>
+        <title xml:lang="en">Latvian historical newspaper corpus PressMint-LV [PressMint SAMPLE]</title>
+        <respStmt>
+          <orgName xml:lang="en">National Library of Latvia</orgName>
+          <orgName xml:lang="lv">Latvijas Nacionālā bibliotēka</orgName>
+          <resp xml:lang="en">Corpus preparation and TEI XML encoding</resp>
+          <resp xml:lang="lv">Korpusa sagatavošana un TEI XML kodēšana</resp>
+        </respStmt>
+        <respStmt>
+          <persName ref="https://github.com/ValRCS">Valdis Saulespurēns</persName>
+          <resp xml:lang="en">Software development and TEI XML corpus encoding</resp>
+          <resp xml:lang="lv">Programmatūras izstrāde un korpusa TEI XML kodēšana</resp>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition>1.0</edition>
+      </editionStmt>
+      <extent>
+        <measure unit="texts" quantity="11" xml:lang="en">11 texts</measure>
+        <measure unit="paragraphs" quantity="3689" xml:lang="en">3689 paragraphs</measure>
+        <measure unit="words" quantity="330237" xml:lang="en">330237 words</measure>
+      </extent>
+      <publicationStmt>
+        <publisher>
+          <orgName xml:lang="en">CLARIN research infrastructure</orgName>
+          <orgName xml:lang="lv">CLARIN pētniecības infrastruktūra</orgName>
+          <ref target="https://www.clarin.eu/">www.clarin.eu</ref>
+        </publisher>
+        <idno type="URI">https://github.com/clarin-eric/PressMint</idno>
+        <availability status="free">
+          <licence>https://creativecommons.org/licenses/by/4.0/</licence>
+          <p xml:lang="en">This work is licensed under the <ref target="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International License</ref>.</p>
+          <p xml:lang="lv">Šis darbs ir licencēts saskaņā ar <ref target="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attiecinājums 4.0 Starptautisks (CC BY 4.0)</ref> licenci.</p>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <title level="j" xml:lang="lv">Jaunākās Ziņas</title>
+          <date from="1911" to="1940">1911–1940</date>
+          <idno type="URI" subtype="URL">https://periodika.lndb.lv/#periodicalItem:1330</idno>
+        </bibl>
+        <bibl>
+          <title type="main" xml:lang="lv">Latvijas Nacionālā bibliotēka</title>
+          <title type="main" xml:lang="en">National Library of Latvia</title>
+          <idno type="URI" subtype="URL">https://www.lnb.lv/</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <projectDesc>
+        <p xml:lang="en">PressMint-LV is the Latvian contribution to the CLARIN PressMint project, prepared by the National Library of Latvia. The corpus is based on the digitized historical newspaper Jaunākās Ziņas (1911–1940).</p>
+        <p xml:lang="en">This initial sample comprises eleven newspaper issues from 1911, 1920, 1928, 1936 and 1937, reconstructed from selected ALTO XML and METS XML witnesses and accompanying descriptive metadata.</p>
+        <p xml:lang="lv">PressMint-LV ir Latvijas Nacionālās bibliotēkas sagatavotais Latvijas ieguldījums CLARIN PressMint projektā. Korpusa pamatā ir digitalizētais vēsturiskais laikraksts Jaunākās Ziņas (1911–1940).</p>
+        <p xml:lang="lv">Sākotnējā izlasē iekļauti vienpadsmit laikraksta numuri no 1911., 1920., 1928., 1936. un 1937. gada.</p>
+      </projectDesc>
+      <editorialDecl>
+        <p xml:lang="en">The textual content is derived from OCR results stored in ALTO XML. Document structure and bibliographic metadata are reconstructed using METS XML and accompanying descriptive metadata.</p>
+        <p xml:lang="en">The text has been processed using a deterministic, rules-based modernization pipeline. The transformations include Unicode normalization, correction of selected OCR artifacts, dehyphenation, normalization of historical characters and orthographic patterns, and selected lexical refinements.</p>
+        <p xml:lang="en">Modernization aims to improve suitability for contemporary linguistic analysis while preserving the original meaning as far as possible. Original ALTO XML files are retained separately and remain unmodified.</p>
+        <p xml:lang="en">No OCR witness fusion, facsimile integration or linguistic annotation has been applied to this sample. Residual OCR errors (including occasional OCR coordinate and confidence data embedded in text), historical spelling inconsistencies and limitations in coverage and structure reconstruction remain. Further corpus enrichment is planned.</p>
+      </editorialDecl>
+      <tagsDecl>
+        <namespace name="http://www.tei-c.org/ns/1.0">
+          <tagUsage gi="body" occurs="11" /><tagUsage gi="desc" occurs="134" /><tagUsage gi="div" occurs="2250" /><tagUsage gi="gap" occurs="134" /><tagUsage gi="head" occurs="575" /><tagUsage gi="p" occurs="3689" /><tagUsage gi="text" occurs="11" /></namespace>
+      </tagsDecl>
+    <appInfo>
+        <application ident="lnb-modernization" version="2.0.0">
+          <label>LNB rules-based text modernization</label>
+          <desc>Deterministic OCR correction and historical Latvian orthographic modernization using the D2 modern_full transformation profile completed on 2026-12-02. Detailed transformation provenance is maintained by the National Library of Latvia.</desc>
+        </application>
+      </appInfo></encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="lv" xml:lang="lv">Latviešu valoda</language>
+        <language ident="en" xml:lang="lv">Angļu valoda</language>
+        <language ident="lv" xml:lang="en">Latvian</language>
+        <language ident="en" xml:lang="en">English</language>
+      </langUsage>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-04">Prepared the initial PressMint-LV sample for submission following internal review at the National Library of Latvia. Updated institutional attribution and CC BY 4.0 licensing metadata; newspaper text and structure unchanged.</change>
+      <change when="2026-12-02">Applied the D2 deterministic OCR correction and historical Latvian orthographic modernization pipeline.</change>
+      <change when="2026-11-23">Sample witness selection recorded; assembly uses the manifest.</change>
+    </revisionDesc>
+  </teiHeader>
+  <xi:include href="1911/PressMint-LV_1911-12-11-580349.xml" />
+  <xi:include href="1911/PressMint-LV_1911-12-25-580363.xml" />
+  <xi:include href="1920/PressMint-LV_1920-03-01-820110.xml" />
+  <xi:include href="1920/PressMint-LV_1920-09-01-820196.xml" />
+  <xi:include href="1928/PressMint-LV_1928-03-01-822095.xml" />
+  <xi:include href="1928/PressMint-LV_1928-09-01-822218.xml" />
+  <xi:include href="1936/PressMint-LV_1936-02-01-581560.xml" />
+  <xi:include href="1936/PressMint-LV_1936-06-20-289787.xml" />
+  <xi:include href="1936/PressMint-LV_1936-10-01-290193.xml" />
+  <xi:include href="1937/PressMint-LV_1937-03-03-364247.xml" />
+  <xi:include href="1937/PressMint-LV_1937-12-09-332542.xml" />
+</teiCorpus>
