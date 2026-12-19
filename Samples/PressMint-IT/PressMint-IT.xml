@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<teiCorpus xmlns="http://www.tei-c.org/ns/1.0" xml:id="PressMint-IT" xml:lang="de">
+   <teiHeader>
+      <fileDesc>
+         <titleStmt>
+            <title type="main">Historisches Zeitungskorpus Italiens PressMint-IT [PressMint SAMPLE]</title>
+            <title xml:lang="en" type="main">Italian historical newspaper corpus PressMint-IT [PressMint SAMPLE]</title>
+            <respStmt>
+               <persName>Egon W. Stemle</persName>
+               <resp>Koordination des Beitrags von Eurac Research zu PressMint</resp>
+               <resp xml:lang="en">Coordination of the Eurac Research contribution to PressMint</resp>
+            </respStmt>
+         </titleStmt>
+         <publicationStmt>
+            <p xml:lang="en">Review sample prepared by the Institute for Applied Linguistics, Eurac Research, Bolzano/Bozen. The Zeit.shift text dataset carries CC BY 4.0. Page images are credited separately in the sample README.</p>
+         </publicationStmt>
+         <sourceDesc>
+            <bibl>
+               <title>Zeit.shift</title>
+               <idno type="URI" subtype="URL">https://gitlab.inf.unibz.it/commul/zeitshift/data/bundle/-/tree/0d3f9e722be70e124b772a9c35cda2a446c188e6</idno>
+               <bibl>
+                  <title>Digitale Bibliothek der Landesbibliothek Dr. Friedrich Teßmann</title>
+                  <idno type="URI" subtype="URL">https://digital.tessmann.it/</idno>
+               </bibl>
+            </bibl>
+         </sourceDesc>
+      </fileDesc>
+      <encodingDesc>
+         <editorialDecl>
+            <quotation>
+               <p xml:lang="en">Quotation marks follow the Zeit.shift page transcription.</p>
+            </quotation>
+            <hyphenation>
+               <p xml:lang="en">Zeit.shift joined some line-end hyphenated words during ALTO text extraction. This sample preserves the resulting page strings, including hyphens at page boundaries.</p>
+            </hyphenation>
+            <correction>
+               <p xml:lang="en">Zeit.shift used ABBYY FineReader Engine 11 for OCR. This sample reproduces the supplied text, including recognition errors.</p>
+            </correction>
+            <normalization>
+               <p xml:lang="en">Spelling, punctuation and spacing follow the Zeit.shift .xml.txt files.</p>
+            </normalization>
+            <segmentation>
+               <p xml:lang="en">Each page beginning follows the physical sequence in METS. A single paragraph carries the text of each Zeit.shift page transcription. Article and paragraph boundaries await review.</p>
+            </segmentation>
+         </editorialDecl>
+         <classDecl>
+            <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="PressMint-taxonomy-topic.xml"/>
+            <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="PressMint-IT-taxonomy-zeitshift.xml"/>
+         </classDecl>
+      </encodingDesc>
+      <profileDesc>
+         <settingDesc>
+            <setting>
+               <date from="1886-01-03" to="1905-01-01">1886–1905</date>
+            </setting>
+         </settingDesc>
+         <langUsage>
+            <language ident="de" xml:lang="en">German</language>
+            <language ident="en" xml:lang="en">English</language>
+            <language ident="de" xml:lang="de">Deutsch</language>
+            <language ident="en" xml:lang="de">Englisch</language>
+         </langUsage>
+      </profileDesc>
+   </teiHeader>
+   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1886/PressMint-IT_1886-01-03-TIRSO.xml"/>
+   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1901/PressMint-IT_1901-01-20-TIWAS.xml"/>
+   <xi:include xmlns:xi="http://www.w3.org/2001/XInclude" href="1905/PressMint-IT_1905-01-01-TIWAS.xml"/>
+</teiCorpus>
