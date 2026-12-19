@@ -19,7 +19,7 @@
       </titleStmt>
       <publicationStmt>
         <publisher>CLARIN</publisher>
-        <date>2025-11-13</date>
+        <date>2026-11-23</date>
         <availability status="free">
           <p>This file is freely available and you are hereby authorised to copy, modify, and
           redistribute it in any way without further reference or permissions.</p>
@@ -70,11 +70,19 @@
         <language ident="sv">Swedish</language>
         <language ident="tr">Turkish</language>
         <language ident="uk">Ukrainian</language>
+        <language ident="und">undetermined</language>
       </langUsage>
     </profileDesc>
     <revisionDesc>
-      <change when="2025-11-01">Tomaž Erjavec: first draft.</change>
+      <change when="2026-11-23">Tomaž Erjavec: draft the section on modernisation.</change>
+      <change when="2026-10-09">Tomaž Erjavec: change sec. for modernised words back to encoding of syntactic words.</change>
+      <change when="2026-06-18">Tomaž Erjavec: fix bug in lb discussion.</change>
+      <change when="2026-06-14">Tomaž Erjavec: insert discussion and definition of zones.</change>
+      <change when="2026-04-23">Tomaž Erjavec: insert discussion of EOL split words.</change>
+      <change when="2026-04-22">Tomaž Erjavec: introduce idno/@type="local".</change>
+      <change when="2026-03-18">Tomaž Erjavec: expand are re-arrange discussion about pb/cb/lb.</change>
       <change when="2025-11-13">Tomaž Erjavec: add notes about auto-inserted metadata.</change>
+      <change when="2025-11-01">Tomaž Erjavec: first draft.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -84,7 +92,7 @@
           <titlePart type="main">The structure and encoding of
           <ref target="https://github.com/clarin-eric/PressMint">PressMint corpora</ref></titlePart>
         </docTitle>
-        <docDate>2025-11-13</docDate>
+        <docDate>2026-11-23</docDate>
       </titlePage>
       <p></p>
       <divGen type="toc"/>
@@ -110,7 +118,7 @@
         data and metadata, PressMint makes only minimal requirements for the purposes of interoperability
         although leaves considerable space for optional extensions.</p>
         
-        <!--p>The document is not meant as a tutorial on TEI or PressMint, but as a reference to
+        <!--p>This document is not meant as a tutorial on TEI or PressMint, but as a reference to
         elements, their nesting and attributes.
         Other sources can help in understanding the encoding and content of PressMint corpora:
         <list>
@@ -138,7 +146,7 @@
           corpus root and corpus components;</item>
 
           <item><ref target="#chp-general">Chapter 3</ref> explains basic requirements
-          and the file conventions a ParlaMint corpus and introduces
+          and the file conventions a PressMint corpus and introduces
           the top level XML elements and their attributes incl. links;</item>
 
           <item><ref target="#chp-metadata">Chapter 4</ref> gives the encoding of the corpus metadata,
@@ -153,10 +161,13 @@
           <item><ref target="#chp-linguistic">Chapter 7</ref> details the addition of
           linguistic annotations to the corpus;</item>
 
-          <item><ref target="#chp-validation">Chapter 8</ref> introduces scripts to finalise,
+          <item><ref target="#chp-modern">Chapter 8</ref> specifies how the corpus variant
+          with modernised text is stored and encoded;</item>
+
+          <item><ref target="#chp-validation">Chapter 9</ref> introduces scripts to finalise,
           validate and convert a PressMint corpus to other formats;</item>
 
-          <item><ref target="#chp-contributing">Chapter 9</ref> gives instructions on how to
+          <item><ref target="#chp-contributing">Chapter 10</ref> gives instructions on how to
           contribute samples of a PressMint corpus to GitHub;</item>
 
           <item><ref target="#schema">Appendix A</ref> gives the formal specification of
@@ -168,7 +179,7 @@
       <div xml:id="chp-overall">
         <head>Overall corpus structure</head>
         
-        <div xml:id="chp-xml-struct">
+        <div xml:id="sec-xml-struct">
           <head>XML structure</head>
           
           <p>The newspapers of one contributing country constitute one
@@ -283,8 +294,8 @@
 
             <item>Certain metadata elements from the corpus root <gi>teiHeader</gi> are stored in separate
             files, in particular the PressMint taxonomies, stored in <gi>taxonomy</gi> elements.
-            The common PressMint taxonomies are named as in <code>ParlaMint-taxonomy-topics.xml</code>,
-            i.e. start with <code>ParlaMint-taxonomy-</code> followed by the a string describing what the taxonomy contains,
+            The common PressMint taxonomies are named as in <code>PressMint-taxonomy-topics.xml</code>,
+            i.e. start with <code>PressMint-taxonomy-</code> followed by the a string describing what the taxonomy contains,
             in this case, the topics that the newspaper articles will be classified into.
             However, if a taxonomy (or other metadata file) is specific to a particular corpus, then this is indicated by
             having in the file name (and the IDs contained in it) prefixed by the name of the corpus root, e.g.
@@ -860,9 +871,8 @@
             also gives the home page of the infrastructure.
 
             The <q>identifier number</q> element, <gi>idno</gi>, specifies via its
-            <att>type</att> and <att>subtype</att> attributes with fixed values
-            <val>URI</val> and <val>handle</val> that the identifier is a handle, and
-            contains the handle where the complete corpus corresponding to the specified
+            <att>type</att> and <att>subtype</att> attributes that the identifier is a handle, and
+            contains the permanent handle URL where the complete corpus corresponding to the specified
             version can be found.</p>
 
             <p>
@@ -914,8 +924,8 @@
               </sourceDesc>
             </egXML>
             
-            Apart from the <gi>author</gi>s and bi-lingual <gi>title</gi>s, the source description should also contain the
-            <gi>idno</gi> element with the fixed <att>type</att> as <val>URI</val>, which gives the URL where the
+            Apart from the <gi>author</gi>s and bi-lingual <gi>title</gi>s, the source description can also contain the
+            <gi>idno</gi> element with the <att>type</att> as <val>URI</val>, which gives the URL where the
             source is available, if such exists, while the <gi>date</gi> gives the date of publications of the source.
             As can be seen, the source corpus was itself based on publications available in the digital library of Slovenia,
             and this is encoded in the nested <gi>bibl</gi> element.</p>
@@ -925,13 +935,19 @@
             marked as <code>&lt;title level="j"&gt;</code> 
             and the <gi>date</gi> when the edition was published; note that here <att>when</att> should contain the date in
             ISO format, while the content can be in the convention appropriate for the local language.
-            If available, the URL of the digital edition on the Web should also be given.
             In cases where the whole component corresponds to a particular article in the newspaper, this title
             is marked as <code>&lt;title level="a"&gt;</code> and if the number of the volume / issue of the
-            newspaper is known this can also be encoded as in <gi>biblScope</gi> with the appropriate <att>unit</att>.
+            newspaper is known this can also be encoded in <gi>biblScope</gi> with the appropriate <att>unit</att>.
+            The corpus component can also contain one or more <gi>idno</gi> elements indicating the location of the source of
+            this particular component.
+            The content of <gi>idno</gi> can be the source URL, in which case the <att>type</att> should have the value
+            <val>URI</val>. It can also be some other indication of the source, such as the source filename; in such cases,
+            the <att>type</att> should have the value <val>local</val> with the <att>subtype</att> possibly giving further
+            information on what the value represents.
             Further optional metadata, such as the <gi>publisher</gi>, <gi>pubPlace</gi> (place of publication)
-            can also be given, as shown in the following example:
-
+            can also be given.
+            The following example shows the use of the discussed elements and attributes on a specific case:
+            
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-sourceDescComp">
               <sourceDesc>
                 <bibl>
@@ -942,7 +958,8 @@
                   <date when="1899-04-16">16. 4. 1899</date>
                   <biblScope unit="volume">38</biblScope>
                   <biblScope unit="issue">3</biblScope>
-                  <idno type="URI">https://dlib.si/details/URN:NBN:SI:DOC-000TTDCE/</idno>
+                  <idno type="URI" subtype="URN">https://dlib.si/details/URN:NBN:SI:DOC-000TTDCE/</idno>
+                  <idno type="local" subtype="dLib-path">dLib-3.36/KRN-1899/000TTDCE.html</idno>
                 </bibl>
               </sourceDesc>
             </egXML>
@@ -1106,7 +1123,7 @@
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-taxo">
               <classDecl>
                 ...
-                <taxonomy xml:id="ParlaMint-taxonomy-topic" xml:lang="mul">
+                <taxonomy xml:id="PressMint-taxonomy-topic" xml:lang="mul">
                   <desc xml:lang="en"><term>Topics</term>: Comparative Agendas Project
                     <ref target="https://www.comparativeagendas.net/pages/master-codebook">CAP major topic labels</ref>
                   </desc>
@@ -1310,7 +1327,7 @@
         <head>Newspaper facsimile</head>
         
         <p>Facsimile (i.e. images) of the newspapers are highly useful, both for providing the
-        original to the trancriptions in their analyis, as well as for allowing better OCR as the
+        original to be paired with its trancriptions, as well as for allowing better OCR as the
         state-of-the-art improves.
         If the facsimile is available it also be also published together with the PressMint corpora,
         and should be referred to from the corpus, in particular from each corpus component.</p>
@@ -1320,11 +1337,11 @@
         Representation of Primary Sources</ref> of the TEI Guidelines. In this chapter we only provide
         the basic representation that is directly supported in PressMint.</p>
 
-        <div xml:id="chp-facsimile-element">
+        <div xml:id="sec-facsimile">
           <head>The facsimile element</head>
           
-          <p>The <gi>facsimile</gi> element should appear in a corpus component immediately
-          after the <gi>teiHeader</gi>, c.f.
+          <p>The <gi>facsimile</gi> element connects the TEI corpus with the images and
+          should appear in a corpus component immediately after the <gi>teiHeader</gi>, c.f.
           the Section on <ref target="#exa-docstructure">Overall XML corpus structure</ref>.
           It contains pointers to the complete facsimile or its parts, i.e. URLs of the images of
           an issue or its individual pages, and can further structure or document these images.</p>
@@ -1335,7 +1352,8 @@
           to a printed page.
           These, in turn, also contain <gi>graphic</gi> elements, each one pointing to the image of the page.
           It is important that each element containing a <gi>graphic</gi> has the <att>xml:id</att> attribute,
-          as this serves to connect the text to the images.
+          as this serves to connect the text to the images as further explained in
+          the Section on <ref target="#sec-facsimile-ref">Connecting the text to the facsimile</ref>.
           This following example illustrates this basic structure:
           
           <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-facsimile">
@@ -1353,20 +1371,72 @@
           </p>        
           
           <p>Apart from modelling pages with <gi>surface</gi>, areas inside them can also be specified.
-          For this, <gi>zone</gi> elements inside <gi>surface</gi> are used;
-          these can specify a rectangle or, in general, a polygon inside it;
-          the details are given in the TEI Section on
+          For this, possibly nested <gi>zone</gi> elements inside <gi>surface</gi> are used;
+          these can specify a rectangle or, in general, a polygon inside it.
+          General guidances on this is given in the TEI Section on
           <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHFAX">Digital Facsimiles</ref>.
           Note, however, that if this approach is used, a mechanism needs to be implemented to show
           the correct zone on the image.</p>
+
+          <p>We here give an example of the use of nested zones in a <gi>surface</gi> element:
           
-          <div xml:id="chp-facsimile-facs">
+          <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-zones">
+            <surface xml:id="PressMint-CZ-...f.pg0" ulx="0" uly="0" lrx="3282" lry="4810">
+              <graphic url="https://api.kramerius.mzk.cz/search/iiif/uuid:268924df/full/max/0/default.jpg"/>
+              <zone xml:id="PressMint-CZ-...f.pg0.a1"
+                    type="pageBody"
+                    points="2128,4711 24,4709 29,3406 34,2538 37,2125 48,1150 145,1098 2936,245 3141,243
+                            3214,243 3166,4649 3165,4706">
+                <zone xml:id="PressMint-CZ-....f.pg0.a1.c1"
+                      type="column"
+                      points="1054,4706 24,4709 29,3406 34,2538 37,2125 48,1150 145,1098 486,1096 1082,1093">
+                  <zone xml:id="PressMint-CZ-....f.pg0.a1.c1.l1"
+                        type="line"
+                        points="1082,1093 972,1096 870,1096 768,1096 664,1098 560,1098 486,1096 415,1097
+                                355,1098 253,1098 145,1098 145,1147 253,1147 356,1147 458,1145 560,1147
+                                666,1147 768,1145 870,1145 973,1145 1081,1142 1082,1093"/>
+                  <!-- ... -->
+                </zone>
+                <!-- ... -->
+              </zone>
+              <!-- ... -->
+            </surface>
+          </egXML>
+
+          As can be seen, the coordinate system starts at the upper left hand corner (<att>ulx</att>
+          and <att>uly</att>) and all the elements (i.e. <gi>surface</gi>s and their subordinate
+          <gi>zone</gi> elements) use the same coordinate system.  While TEI does not specify the
+          dimensions, we assume, in PressMint, that these are points (pt). Further, note that
+          rectangular zones are denoted by the values of the <att>ulx</att>, <att>uly</att>,
+          <att>lrx</att> and <att>lry</att> attributes, non-rectangular areas (i.e. polygons in
+          general) are specified by the space-separated points as the value of the <att>points</att>
+          attribute.
+          </p>
+
+          <p>The example above also shows the use the <att>type</att> attribute of the <gi>zone</gi> elements.
+          While this attribute is optional, if it is used, then its value has to be one of those defined for this
+          element, cf. the definition of <gi>zone</gi>.
+          Note also that some the values of <att>type</att> are about the logical ("critical")
+          structure of the text (such as "heading"), and, while this information should also be carried by the
+          <att>type</att> value of the, typically, <gi>div</gi> elements in the transcription, they
+          can be also used in the facsimile so that these structured can be identified wihtout
+          recourse to the transcription.
+          </p>
+
+          <p>Finally, <gi>surface</gi> and <gi>zone</gi> can also contain the <gi>path</gi> element,
+          which defines any line passing through two or more points within a surface element. How it is used
+          is explained in the
+          <ref target="https://www.tei-c.org/release/doc/tei-p5-doc/en/html/PH.html#PHFAX-egXML-rl">TEI Guidelines</ref>.
+          </p>
+
+          <div xml:id="sec-facsimile-ref">
             <head>Connecting the text to the facsimile</head>
 
-            <p>Elements of the transcript are connected to the <gi>facsimile</gi>, <gi>surface</gi> or <gi>zone</gi>
-            elements using the <att>facs</att> attribute, which has a series of ID references as its value.
-            For example, if a paragraph appears on the first and second page of a newspaper issue, this would
-            be modelled as in the following example:
+            <p>Elements of the transcript are connected to the <gi>surface</gi> or <gi>zone</gi>
+            elements using the <att>facs</att> attribute, which has one or more ID references as its value.
+            For example, if a paragraph appears on the first and second page (which are defined in the
+            <gi>facsimile</gi> element as two <gi>surface</gi> elements with appropriate IDs) of a newspaper issue,
+            this would  be modelled as in the following example:
 
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-facs">
               <body>
@@ -1376,8 +1446,8 @@
               </body>
             </egXML>
 
-            The exact point where a new page or area starts can be represented by using the
-            empty page beginning (<gi>pb</gi>), column beginning (<gi>cb</gi>) or line beginning (<gi>lb</gi>) elements,
+            The exact point where a new page (<gi>surface</gi>) or area (<gi>zone</gi>) starts can be represented by using the
+            empty page (<gi>pb</gi>), column (<gi>cb</gi>) or line beginning (<gi>lb</gi>) elements,
             in this order, as shown below:
           
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-pb">
@@ -1385,21 +1455,19 @@
                 <pb facs="#PressMint-SI_1899_KRN-NUK.pb1"/>
                 <cb facs="#PressMint-SI_1899_KRN-NUK.cb1"/>
                 <lb facs="#PressMint-SI_1899_KRN-NUK.lb1"/>
-                <p>v Ljubljani, v četrtek 16. aprila 1899.</p>
+                <p>V Ljubljani, v četrtek 16. aprila 1899.</p>
               </body>
             </egXML>
-            If these empty elements are used, they should always appear, as their name suggestst,
-            <emph>in front</emph> of the part of the text they cover, i.e. a page/line/column beginning
-            should come before the text, as above, which is different from the usual practice of
-            putting line breaks at the end of the line.
-            Furthermore, by convention, the beginnings should appear as high up in the hierarchy as
-            possible, i.e. if they appear at the begining of a paragraph, they should be placed before the start
-            of the paragraph, as in the example above. 
+            Here, <val>#PressMint-SI_1899_KRN-NUK.pb1</val> should point to the <gi>surface</gi> element giving the image of the page,
+            <val>#PressMint-SI_1899_KRN-NUK.cb1</val> to the <gi>zone</gi> element giving the image of the first column, while
+            <val>#PressMint-SI_1899_KRN-NUK.lb1</val> to the nested <gi>zone</gi> element giving the image of the first line.
+            Note that the scope of these empty elements in the transcription corresponds to the next element with the same name
+            (so, e.g., for <gi>cb</gi> to the next <gi>cb</gi> element) or, for the last such element, to the end of the
+            containing element.
             </p>
-            
-            <p>Note that these elements can appear anywhere in the text, including in the middle of a (end-of-line hyphenated)
-            word, which makes the linguistic annotation of such text more complicated, as texual data is mixed with markup, 
-            typically not otherwise the case.</p>
+            <p>The use of empty page, column, and line elements is further explained in the
+            Section on <ref target="#sec-dipl">Diplomatic view of the text</ref>.
+            </p>
         </div>
       </div>
 
@@ -1421,7 +1489,7 @@
           </text>
         </egXML>
         The paragraphs can also be mixed with empty page, column and line beginning elements, as
-        discussed in the preceding Section on <ref target="#chp-facsimile-facs">Connecting the text to the
+        discussed in the preceding Section on <ref target="#sec-facsimile-ref">Connecting the text to the
         facsimile</ref>.</p>
 
         <p>This kind of encoding is appropriate for texts with no internal structure.
@@ -1457,7 +1525,7 @@
               ...
               <div type="foreignNews">
                 <div type="article">
-                  <head>News for New York</head>
+                  <head>News from France</head>
                   <p>...</p>
                   ...
                   <byline>A.B.</byline>
@@ -1467,6 +1535,25 @@
               ...
             </body>
           </text>
+        </egXML>
+        </p>
+
+        <p>There can be cases where a top-level heading (such as "Foreign News") can be reliably identified in the text, however, it is
+        not clear where the division ends. For such cases we suggest that the top-level heading is grouped together within the division
+        of the lower-level heading but it is qualified by <att>type</att><code>=</code><val>top_level</val>, as is illustrated by the
+        following example:
+        <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-top-head">
+          <div type="article">
+            <head type="top_level">Foreign News</head>
+            <head>News from France</head>
+            <p>...</p>
+            ...
+          </div>
+          <div type="article">
+            <head>News from Russia</head>
+            <p>...</p>
+            ...
+          </div>
         </egXML>
         </p>
         
@@ -1498,6 +1585,90 @@
         </egXML>
         </p>
 
+      <div xml:id="sec-dipl">
+        <head>Diplomatic view of the text</head>
+        
+        <p>PressMint gives priority to the so-called critical (or structural) transcription of the
+        text, i.e. using, as explained above, elements marking divisions, such as individual
+        newspaper articles and paragraphs inside them, as well as, in the ideal case, 
+        the correct reading order of the text.
+        The alternative view is the diplomatic one,
+        which does not encode structure but rather the visual apperance of the text, i.e. what is a
+        page, column or line.</p>
+
+        <p>Nevertheless, PressMint also caters for the diplomatic view by using empty elements for this
+        purpose, namely page (<gi>pb</gi>), column (<gi>cb</gi>) or line beginning (<gi>lb</gi>).
+
+        If these empty elements are used, they should always appear, as their name suggests,
+        <emph>in front</emph> of the part of the text they cover, which is different from the usual
+        practice of putting line breaks at the end of the line.
+
+        It is also not not necessary to use all three elements, e.g. only page beginning or page and
+        line beginning elements can be used. However, if one of these elements is used once, it
+        should be used throughout the transcription, as otherwise it becomes impossible to determine
+        the scope of the transcripion that corresponds to a particular page, column or line.
+        </p>
+
+        <p>As mentioned in the Section on <ref target="#sec-facsimile-ref">Connecting the text to
+        the facsimile</ref>, the textual scope of these empty elements corresponds to the
+        transcription following the element and up to the next element with the same name (so, e.g.,
+        for <gi>lb</gi> to the next <gi>lb</gi> element) or, for the last such empty element, to the
+        end of the containing element.
+        
+        As also discussed there, each of these three empty elements can be connected to the surface
+        or zone of the facsimile using the <att>facs</att> attribute, which points to the ID of the
+        appropriate <gi>surface</gi> or <gi>zone</gi>.</p>
+
+        <p>To illustrate the points above, we give below an example that uses page and line beginnings; for simplicity,
+        we do not give the <att>facs</att> attribute which would connect them to the (areas of the) image stored in the
+        <gi>facsimile</gi> element:
+        
+        <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-lb">
+          <body>
+            <pb/>
+            <lb/>
+            <p>V Ljubljani, v četrtek 16. aprila 1899.</p>
+            <lb/>
+            <p>Pa kratko je bilo moje veselje. Bog in sv. Križ sta me kaznovala, ker sem se pre-
+            <lb/>grešil, svatoval na potu — molitve. Diržal sem še izvoljenko vedno v objemu in jej
+            <lb/>šepetal v uho: ,,Bi me vzela?''
+            </p>
+          </body>
+        </egXML>
+        </p>
+        
+        <p>Note that the three <q>diplomatic</q> elements can appear anywhere in the text,
+        including in the middle of a (end-of-line hyphenated) word, which makes the linguistic
+        annotation of such text more complicated, as texual data is mixed with markup, typically
+        not otherwise the case.</p>
+
+        <p>A problem to note is how to treat end-of-line hyphenated words, esp. as (depending on
+        the language and the word in question) some such words need to be, at least for
+        linguistic analysis, joined together ommitting the hyphen (as would be the case with
+        <code>recom-&lt;lb/&gt;mended</code>) while others need the hyphyen retained
+        (e.g. <code>fire-&lt;lb/&gt;proof</code>).</p>
+        
+        <p>The end-of-line hyphens can (but need not) be explicitly marked with the <gi>pc</gi>
+        element, which has the advantage that <gi>lb</gi> elements need not be introduced or
+        preseved (although they still can be). Namely, TEI allows the attribute <att>force</att>
+        on <gi>pc</gi>, which indicates whether the punctuation mark is a word separator or
+        not. While the default for the hyphen would be <code>pc/@force="inter"</code>, i.e. that
+        the hyphen may or may not be a word separator, it can also be set to
+        <code>pc/@force="strong"</code> (hyphen is a word separator)
+        <code>pc/@force="weak"</code> (hyphen is not a word separator).
+        Furthermore, the <gi>lb</gi> element (as well as <gi>cb</gi> and <gi>pb</gi>)
+        can have the <att>break</att> attribute, which signals that the
+        line beginning is considered to mark the end of a word in the same way as whitespace,
+        and has the values of <code>yes</code>, <code>no</code>, and <code>maybe</code>.
+        So, if the end-of-line hypens are encoded with <gi>pc</gi> and line beginnings are preseved
+        then the default annotation  our example would thus be
+        <code>pre&lt;pc force="inter"&gt;-&lt;/pc&gt;&lt;lb break="maybe"/&gt;grešil</code>.
+        Of course, the example could also be annotated with <code>pc/@force="weak"</code> and
+        <code>lb/@break="no"</code> (or, conversely, with "strong" and "no") but this necessitates
+        deciding whether the hyphen signals only a word break or it is also a part of the word).
+        </p>
+      </div>
+      
       <div xml:id="sec-gaps">
         <head>Gaps</head>
         
@@ -1574,8 +1745,6 @@
             
             <item>sentences: what is a sentence;</item>
             
-            <item>normalised form (optional): what is the modernised spelling of archaically spelled words;</item>
-            
             <item>lemmas: the base form of each word;</item>
             
             <item><ref target="https://universaldependencies.org/">Universal
@@ -1588,21 +1757,20 @@
           
           Below, we explain the encoding of each of these levels.</p>
           
-          <div xml:id="sec-ana-words">
-            <head>Word-level annotation</head>
+          <div xml:id="sec-ana-tokens">
+            <head>Tokenisation and sentence segmentation</head>
             
-            <p>Basic linguistic annotation comprises tokenisation, sentence segmentation,
-            part-of-speech tagging and lemmatisation, and this mark-up is illustrated in the
-            example below:
+            <p>The basic linguistic annotation comprises sentence segmentation and tokenisation
+            (which are often performed by the same tool), as illustrated in the example below:
             
-            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-word">
+            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-token">
               <s>
-                <w msd="UPosTag=DET|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem" lemma="ta">Tega</w>
-                <w msd="UPosTag=PRON|PronType=Prs|Reflex=Yes|Variant=Short" lemma="se">se</w>
-                <w msd="UPosTag=PART" lemma="sploh">sploh</w>
-                <w msd="UPosTag=AUX|Mood=Ind|Number=Sing|Person=1|Polarity=Neg|Tense=Pres|VerbForm=Fin" lemma="biti">nisem</w>
-                <w msd="UPosTag=VERB|Aspect=Perf|Gender=Masc|Number=Sing|VerbForm=Part" lemma="zavesti" join="right">zavedel</w>
-                <pc msd="UPosTag=PUNCT">.</pc>
+                <w>Tega</w>
+                <w>se</w>
+                <w>sploh</w>
+                <w>nisem</w>
+                <w join="right">zavedel</w>
+                <pc>.</pc>
               </s>
             </egXML>
             
@@ -1610,8 +1778,72 @@
             <gi>w</gi> element and punctuation symbols with the <gi>pc</gi> element. To
             retain the linguistically significant whitespace, the <att>join</att> element
             with the fixed value <val>right</val> is used, meaning there should be no whitespace
-            to the right of the token. There can be an added complication with tokenisation, which is
-            further taken up in the next Section on <ref target="#sec-ana-norm">Text modernisation</ref>.
+            to the right of the token.</p>
+
+            <p>A typical problem with tokenisation of printed sources, as already discussed at
+            the end of the Section on <ref target="#sec-dipl">Diplomatic view of the text</ref>,
+            are end-of-line hyphenated words. Namely, to correctly tokenise such words, their
+            two parts need to be joined together, and, furthermore, it needs to be decided
+            whether the end of line hyphen should be preserved or not. There are two reasons why
+            it could be preserved:
+            <list>
+              <item>the hyphen is, in fact, a part of the word, as in <code>fire-proof</code>;</item>
+
+              <item>the compilers of the corpus included line beginnings (so, the <gi>lb</gi>
+              element) in the "plain text" version of the corpus, and also wish to preserve them
+              in the linguistically annotated version.</item>
+
+            </list>
+
+            For the first case above a (typically automatic) method needs to be in place that
+            will decide which hyphen can be deleted and which not; how this is implemented will
+            very much depend on the language.
+
+            The second case needs this information as well but, futhermore, needs to retain
+            word-internal markup.</p>
+
+            <p>The example below gives three end-of-line hyphenated words, where the markup of
+            the first indicates that the hyphen is not a part of the word, the second one can
+            but need not be (as both "fire-proof" and "fireproof" are valid), while for the
+            thrid one the hyphen is always part of the word:
+            
+            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-token-hyph">
+              <w>recom<pc force="weak">-</pc><lb break="no"/>mended</w>
+              ...
+              <w>fire<pc force="inter">-</pc><lb break="no"/>proof</w>
+              ...
+              <w>low<pc force="strong">-</pc><lb break="no"/>grade</w>
+            </egXML>
+            
+            It should be noted that when such an encoding is used, then the conversion for
+            down-stream formats (such as vertical files for concordancers) where the words
+            should be output in their canonical form, should not output the content of
+            <code>w/pc[@force="weak"]</code>.
+            </p>
+
+            <p>There can be (depending on the language and
+            annotation tool used) an added complication with tokenisation, which is
+            further taken up in the next Section on <ref target="#sec-ana-norm">Syntactic
+            words</ref>.</p>
+          </div>
+          
+          <div xml:id="sec-ana-words">
+            <head>Word-level annotation</head>
+            
+            <p>Basic linguistic annotation comprises, apart from tokenisation and sentence
+            segmentation, also part-of-speech tagging and lemmatisation, and this mark-up is
+            illustrated in the example below:
+            
+            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-word">
+              <s>
+                <w msd="UPosTag=DET|Case=Gen|Gender=Neut|Number=Sing|PronType=Dem" lemma="ta">Tega</w>
+                <w msd="UPosTag=PRON|PronType=Prs|Reflex=Yes|Variant=Short" lemma="se">se</w>
+                <w msd="UPosTag=PART" lemma="sploh">sploh</w>
+                <w msd="UPosTag=AUX|Mood=Ind|Number=Sing|Person=1|Polarity=Neg|Tense=Pres|VerbForm=Fin" lemma="biti">nisem</w>
+                <w msd="UPosTag=VERB|Aspect=Perf|Gender=Masc|Number=Sing|VerbForm=Part" lemma="zavedati" join="right">zavedel</w>
+                <pc msd="UPosTag=PUNCT">.</pc>
+              </s>
+            </egXML>
             </p>
             
             <p>The base form or lemmas of a word is given as the value of the
@@ -1685,72 +1917,53 @@
           </div>
           
           <div xml:id="sec-ana-norm">
-            <head>Text modernisation</head>
+            <head>Syntactic words</head>
             
-            <p>The language of older newspapers might differ significantly from the contemporary
-            norm.  This has an impact on the quality of linguistic annotations, in cases where the
-            annotation tool has been trained on contemporary texts only, as well as hindering
-            searching for particular words or lemmas in their contemporary spellings. To alleviate
-            this, normalisation (i.e. modernisation) is often used on archaic texts, and the
-            subsequent linguist annotation is performed on such modernised text.</p>
+            <p>Certain frameworks, in particular the UD one (cf. their information on <ref
+            target="https://universaldependencies.org/u/overview/tokenization.html">Tokenization
+            and Word Segmentation</ref> and on <ref
+            target="https://universaldependencies.org/format.html#words-tokens-and-empty-nodes">Words,
+            Tokens and Empty Nodes</ref>), allow for tokens to be decomposed into several
+            words, and it is these <term>syntactic words</term>, and not tokens, that are
+            further annotated.</p>
 
-            <p>Modern neural approaches typically take a complete chunk of text and normalise it,
-            while more traditional approaches perform the normalisation on individual words. The
-            former has the advantage of being capable not only of modernising the spelling
-            individual words but also substituting archaic words with their contemporary
-            equivalents, modernising multi-word units or even syntactic constructions.  However, if
-            such a method is used on a PressMint corpus this means that the linguistically annotated
-            variant of the corpus will contain only the modernised text, and the alignment to the
-            plain-text variant of the corpus will be at the paragraph level only.  In other words,
-            losing word-alignment with the original tokens means also losing the ability to search
-            for or directly view the original tokens.</p>
+            <p>To allow for such mismatches between word tokens and syntactic words, we use
+            embedded empty words with associated <att>norm</att> attributes and the standard
+            attributes with linguistic annotation. For example, Czech has the word <q>abyste</q>
+            which is in UD decomposed into two syntactic words, <q>aby</q> and <q>byste</q>. This
+            should be encoded as in the following example<note>Note that the example is rendered
+            in three lines, however, the correct encoding in the corpus is actually in a single
+            line, without any spaces between the elements, as otherwise the new line and
+            indenting spaces would be a treated as part of the word <q>abyste</q>.</note>:
 
-            <p>In contrast, traditional methods (such as
-            <ref target="https://github.com/clarinsi/csmtiser">cSMTiser</ref>) will typically normalise
-            only the spelling of individual words, or, at most, sequences of words.  This
-            means that the text has to be first tokenised, normalisation applied to such (series
-            of) tokens, and the resulting normalised word-tokens then linguistically annotated. Here
-            both the original and normalised and annotated words are available in the linguistically
-            annotated version of the corpus.</p>
-
-            <p>If the normalised word token is identical to the original one then the annotation is
-            exactly the same as for non-normalised text. If a original token is normalised into a
-            single, but different token, then the <att>norm</att> attribute is used to record the
-            value of the normalised token. These two cases are illustrated in the following example,
-            where we also give the lemma of the words but, for simplicity, no further linguistic
-            annotation:
-            
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-norm1">
-              <w lemma="lep">lepo</w>
-              <w norm="sonce" lemma="sonce">solnce</w>
+              <w>abyste
+                <w norm="aby" lemma="aby" msd="UPosTag=SCONJ"/>
+                <w norm="byste" lemma="být" msd="UPosTag=AUX|Mood=Cnd|Number=Plur|Person=2|VerbForm=Fin"/>
+              </w>
             </egXML>
             
-            A complication arrises when one original token corresponds to several normalised tokens
-            or vice versa.  For these cases we use the same mechanism as was used in ParlaMint for
-            <ref target="https://clarin-eric.github.io/ParlaMint/#sec-ana-norm">splitting orthographic
-            words into syntactic ones</ref><note>Note that PressMint does not
-            foresee syntactic parsing, so there is not ambiguity if word is split because of
-            normalisation or because of its syntactic analysis. However, if both were present, the
-            outer one would correspond to normalisation and the inner to syntactic words.</note>,
-            which is illustrated in the following two examples, the first where an archaic word was
-            split into two contemporary ones, and the second where two archaic words form one contemporary
-            word. Note that the linguistic annotation is given only to the normalised forms:
-
+            Note also that if such a multi-word token does not have a space following it,
+            <code>join="right"</code> should be added to the top level word as well as to the
+            last syntactic word, i.e. <code>byste</code>.</p>
+            
+            <p>While we do not have examples of such a practice yet, there could also be
+            cases where two (or more) tokens correspond to one syntactic word. In such cases,
+            it is the syntactic word that is on the top level, while the inner words are the
+            actual tokens. To take an example from historical language<note>Note that we, in PressMint,
+            treat the relation of historical language to contemporary one differenty, cf. the
+            Section on <ref target="#chp-modern">Language modernisation</ref>.</note>
+            Slovenian used to form the superlative form of adjectives with the word <q>naj</q> written separately
+            (and often as <q>nar</q>), while in contemporary Slovenian, the <q>naj</q> is a
+            prefix of the adjective. This would be encoded as follows:
+            
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-norm2">
-              <w>neſkèrbite
-                <w norm="ne" lemma="ne"/>
-                <w norm="skrbite" lemma="skrbeti"/>
-              </w>
-              ...
-              <w norm="najmanjši" lemma="lep">
-                <w>nar</w>
-                <w>manſhi</w>
-              </w>           
+              <w norm="najlepši" lemma="lep"><w>nar</w> <w>lepši</w></w>
             </egXML>
-
-            Also note that if such nested tokens do not have a following space,
-            <code>join="right"</code> should be added to the top level word as well as to the last
-            nested word.</p>
+            
+            In this case, if such a multi-token syntactic word would not have a space following
+            it, <code>join="right"</code> should be added to the top-level word as well as to the last token,
+            i.e. <q>lepši</q>.</p>
             
           </div>
           
@@ -1810,7 +2023,7 @@
                 <application version="1.0" ident="classla">
                   <label>CLASSLA</label>
                   <desc xml:lang="en">Linguistic processing performed with with CLASSLA trained for
-                  Slovene, available from <ref
+                  Slovenian, available from <ref
                   target="https://github.com/clarinsi/classla">https://github.com/clarinsi/classla</ref>.</desc>
                 </application>
               </appInfo>
@@ -1837,7 +2050,7 @@
             as follows:
             
             <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-ana-taxonomy-NER">
-              <taxonomy xml:id="ParlaMint-taxonomy-NER.ana">
+              <taxonomy xml:id="PressMint-taxonomy-NER.ana">
                 <desc xml:lang="en"><term>Named entities</term></desc>
                 <category xml:id="PER">
                   <catDesc xml:lang="sl"><term>oseba</term></catDesc>
@@ -1859,6 +2072,278 @@
             </egXML>
             </p>
           </div>
+        </div>
+      </div>
+      
+      <div xml:id="chp-modern">
+        <head>Language modernisation</head>
+        
+        <p>The language of older newspapers can differ significantly from the contemporary norm.
+        This has an impact, in cases where the annotation tool has been trained on contemporary
+        texts only, on the quality of linguistic annotations, as well as hindering searching for
+        particular words or lemmas in their contemporary and more unified spellings. To alleviate
+        this, normalisation (i.e. modernisation) is often used on archaic texts, and the
+        subsequent linguist annotation is performed on such modernised text.</p>
+        
+        <p>Modern LLM approaches typically take a complete chunk of text and normalise it, while
+        more traditional approaches perform the normalisation on individual words or, at best,
+        multi-word units.  The former has the advantage of being capable not only of modernising
+        the spelling of individual words but also substituting archaic words with their
+        contemporary equivalents, modernising phrases or possibly even syntactic constructions.
+        However, if such a method is used on a PressMint corpus, this means that the
+        linguistically annotated variant of the corpus will contain only the modernised text, and
+        fine-grained alignment to the corpus with original language (the source corpus) will be
+        difficult.</p>
+
+        <div xml:id="sec-modern-metadata">
+          <head>Top-level changes and metadata</head>
+          
+          <p>In PressMint, the modernised corpora (where such exist) are set-up similarly to
+          <ref target="https://clarin-eric.github.io/ParlaMint/#sec-modern">ParlaMint machine translated corpora</ref>.
+          In general, they are encoded like their source corpora but with the following top-level
+          differences:
+          
+          <list>
+            <item>The first part of the filenames is extended with the suffix <code>-modern</code>,
+            for example, the modernised and linguistically analysed Austrian corpus would have the root filename
+            <code>PressMint-AT-modern.ana.xml</code> and a component filename would be e.g.
+            <code>PressMint-AT-modern_18994-11-04.ana.xml</code>.</item>
+            <item>The top-level <att>xml:id</att> of the corpus root and of components must also be changed
+            accordingly to e.g. <code>PressMint-AT-modern.ana</code> and
+            <code>PressMint-AT-modern_18994-11-04.ana</code>.</item>
+            <item>The stamp in the main titles should be changed too by adding the suffix, to e.g.
+            <code>[PressMint-modern.ana]</code>.</item>
+          </list>
+          </p>
+          
+          <p>Next, as with any other software that annotates or modifies a PressMint corpus, the
+          application that did so must be documented in the <gi>application</gi> element of the
+          TEI header (cf. the Section on <ref target="#sec-ana-appInfo">Application information
+          for linguistic processing</ref>), as illustrated by the following example:
+          
+          <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-appInfo">
+            <application ident="cSMTiser" version="1.0">
+              <label>cSMTiser (IMP model)</label>
+              <desc>Word-level modernisation for Slovenian done with <ref
+              target="https://github.com/clarinsi/csmtiser">cSMTiser</ref> using the model for
+              Gajica alphabet derived from the goo300k corpus
+              (http://hdl.handle.net/11356/1025).</desc>
+            </application>
+          </egXML>
+          
+          This element should be given in the corpus root, together with all the other information
+          on applications inside the application information (<gi>appInfo</gi>) element.</p>
+          
+          <p>As discussed in the Section on <ref target="#sec-prefixDef">Prefix definitions</ref>,
+          it is possible to shorten long references by introducing <att>prefixDef</att> elements in
+          the TEI header. As modernised corpora have many references, i.e. alignments to their
+          source corpora, it is advantageous to also have prefix definitions for the alignments.</p>
+          
+          <p>In contrast to other linguistic annotations that specify one prefix definition for the
+          complete corpus (so, inside the corpus root <gi>teiHeader</gi>), the modernised corpora
+          should specify a prefix definition inside each corpus component because its definition
+          depends on the component file.  For example, the prefix definition of the corpus component
+          file <code>PressMint-PL-modern_2014-11-04.ana.xml</code> that will be aligned to
+          <code>PressMint-PL_2014-11-04.xml</code> should be as in the following example:
+          
+          <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-prefixDef">
+            <listPrefixDef>
+              <prefixDef ident="mod-src"
+                         matchPattern="(.+)"
+                         replacementPattern="../../PressMint-PL.TEI/2014/PressMint-PL_2014-11-04.ana.xml#$1">
+                <p>Private URIs with this prefix point to aligned source elements of the modernised corpus.</p>
+              </prefixDef>
+            </listPrefixDef>
+          </egXML>
+          
+          The assumption above is that the two corpora are available in the directories
+          <code>./PressMint-PL.TEI/</code> and <code>./PressMint-PL-modern.TEI.ana/</code>), so that
+          <att>corresp</att> values in the file
+          <code>PressMint-PL-modern.TEI.ana/2014/PressMint-PL-modern_2014-11-04.ana.xml</code> with
+          the <code>mt-src</code> prefix will point to
+          <code>PressMint-PL-modern.TEI.ana/2014/../../PressMint-PL.TEI/2014/PressMint-PL_2014.xml</code>
+          i.e. to <code>./PressMint-PL.TEI./2014/PressMint-LV_2014-11-04.xml</code>.</p>
+          </div>
+          
+          <div xml:id="sec-modern-text">
+            <head>Alignments and original forms</head>
+            
+            <p>The structure of the <gi>text</gi>, inluding the linguistic analysis, is encoded the
+            same way as in the source corpora. The main difference is that the aligned elements are
+            linked to their corresponding elements in the source corpus but there are several options,
+            depending on the approach to modernisation, on which elements can be linked to the source
+            corpus.</p>
+            
+          <p>For LLM approaches we assume that each paragraph is modernised separately, and the
+          linking to the source plain-text corpus is thus on the paragraph level and on the elements
+          above it. The alignment is trivial, simply specifiying the co-localted <att>xml:id</att>
+          value of the element the source corpus. We illustrate paragraph (and above) level
+          alignment in the following example:
+          
+          <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-llm">
+            <TEI xml:lang="sl"
+                 xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana" corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2">
+              ...
+              <text xml:lang="sl">
+                <body>
+                  <pb facs="#PressMint-SI_1850-01-02-JOBLX5K2.page1"/>
+                  <p xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p1"
+                     corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.p1">
+                    <s xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p2.s1">
+                      <w ana="mte:Ncfsn" msd="UPosTag=NOUN|Case=Nom|Gender=Fem|Number=Sing" lemma="pesa" join="right">Pesa</w>
+                      <pc ana="mte:Z" msd="UPosTag=PUNCT" lemma=".">.</pc>
+                    </s>
+                    ...
+                  </p>
+                  ...
+                </body>
+              </text>
+            </TEI>
+          </egXML>
+          
+          As can be seen above, the alignment is specified on the <att>corresp</att> attibute.  The
+          alignment reference makes use of the TEI extended pointer syntax as discussed above, to
+          define the <val>mod-src</val> prefix which must resolve to the correct component file of
+          the source corpus.</p>
+
+          <p>If the modernisation is performed on the word level the situation is more complicated.
+          First, the source corpus will have to be first tokenised (and, presumably, sentence
+          segmented, as this is typically also the job of the tokeniser), so that individual tokens
+          can be passed on to the word moderniser, and the words modernised, again presumably
+          retaining the sentence segmentation. Then the modernised words are linguistically
+          analysed, same as for the LLM case.</p>
+
+          <p>To retain the alignment to the source corpus, it must be (as it is, even if only by
+          identifying tokens) stored as the linguistically analysed version (so, <code>.ana</code>),
+          and each of its tokens given an ID. The tokens (and all superordinate elements, as above)
+          of the modernised version are then linked to their source tokens, as the following example
+          illustrates (for readablility, not all linguistic annotation is retained):
+
+          <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-word">
+            
+            Source PressMint-SI_1850-01-02-JOBLX5K2.ana:
+            
+            <s xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1">
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t1">Kmetovavce</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t2">po</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t3">Slovenskim</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t4">prihodnjič</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t5">tacih</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t6">pridelkov</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t7">opominovati</w>
+              ...
+            </s>
+            
+            Target PressMint-SI-modern_1850-01-02-JOBLX5K2.ana:
+            
+            <s xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1">
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t1"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t1"
+                 msd="UPosTag=NOUN" lemma="kmetovalec">Kmetovalec</w>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t2"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t2"
+                 msd="UPosTag=ADP" lemma="po">po</w>
+              <name type="LOC">
+                <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t3"
+                   corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t3"
+                   msd="UPosTag=ADJ" lemma="slovenski">Slovenskem</w>
+              </name>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t4"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t4"
+                 msd="UPosTag=ADV" lemma="prihodnjič">prihodnjič</w>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t5"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t5"
+                 msd="UPosTag=ADJ" lemma="tak">takih</w>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t6"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t6"
+                 msd="UPosTag=NOUN" lemma="pridelek">pridelkov</w>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p3.s1.t7"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p3.s1.t7"
+                 msd="UPosTag=VERB" lemma="opominjati" join="right">opominjati</w>
+              ...
+            </s>
+          </egXML>
+          </p>
+          
+          <p>
+            When modernising words in can happen that one archaic word maps to two or more modern
+            words, or (if the word modernisation tool supports this) two or more original words
+            are modernised to just one word. This means that the word alignment is not necessarily 1-1,
+            but can be 1-n or n-1. Thes two cases must then have the corresponding alignments, as
+            illustrated below:
+
+            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-n-n">
+            
+              Source PressMint-SI_1850-01-02-JOBLX5K2.ana:
+
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t1">Nar</w>
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t2">lepši</w>
+              ...
+              <w xml:id="PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t6">nebote</w>
+              
+              Target PressMint-SI-modern_1850-01-02-JOBLX5K2.ana:
+
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p9.s1.t1"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t1 mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t2"
+                 msd="UPosTag=ADJ" lemma="lep">Najlepši</w>
+              ...
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p9.s1.t6"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t6"
+                 msd="UPosTag=PART" lemma="ne">ne</w>
+              <w xml:id="PressMint-SI-modern_1850-01-02-JOBLX5K2.ana.p9.s1.t7"
+                 corresp="mod-src:PressMint-SI_1850-01-02-JOBLX5K2.ana.p9.s1.t6"
+                 msd="UPosTag=AUX" lemma="biti">boste</w>
+              ...
+            </egXML>
+          </p>
+          
+          <p>
+            Finally, it is advantageous to store the original form of the words together with the
+            modernised words.  This allows is to process the modernised corpus a stand-aline,
+            i.e. without needing to access the source corpus, as well as making it unecessary to
+            assign IDs and alignments to each individual token. To store the original form of the
+            word, we use the <att>orig</att> attribute, as illustrated in the example below:
+            
+            <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="exa-modern-orig">
+            
+              Source .ana corpus:
+
+              <w>Nar</w>
+              <w>lepši</w>
+              <w>kmetovavec</w>
+              ...
+              <w>nebote</w>
+              <w>prihodnjič</w>
+              
+              Target modernised .ana corpus:
+
+              <w orig="Nar lepši">Najlepši</w>
+              <w orig="kmetovavec">kmetovalec</w>
+              ...
+              <w orig="nebote">ne</w>
+              <w orig="">boste</w>
+              <w>prihodnjič</w>
+              ...
+            </egXML>
+
+            The example above covers four cases which can arrise in the modernisation:
+            <list>
+              <item>the modernised word can be identical to the original one, as is the case with
+              <code>prihodnjič</code>: the <att>orig</att> attribute is ommitted;</item>
+              
+              <item>the modernised word has a 1-1 mapping with the original one, as is the case with
+              <code>kmetovavec</code>: the original word is given in the <att>orig</att>
+              attribute;</item>
+              
+              <item>the modernised words corresponds to two (or more) original words:
+              the source words are given in the <att>orig</att> attribute, with spaces between them;</item>
+              
+              <item>the original words corresponds to two (or more) modernised words: 
+              the first modern word is given the original word in <att>orig</att>, while the second (and
+              possdibly further) words are given the <att>orig</att> attribute, but with an empty
+              value.</item>
+            </list>
+          </p>
         </div>
       </div>
       
