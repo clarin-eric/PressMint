@@ -1,0 +1,120 @@
+MAINTAINER "CLARIN.SI <info@clarin.si>"
+NAME "PressMint-CZ 0.1 (Czech historical newspapers)"
+INFO "Czech historical newspaper corpus PressMint-CZ, 1848-1915 v0.1"
+ENCODING "UTF-8"
+LOCALE "cs_CZ.UTF-8"
+DEFAULTLOCALE "cs_CZ.UTF-8"
+LANGUAGE "Czech"
+INFOHREF "https://www.clarin.eu/pressmint"
+#INFOHREF "http://hdl.handle.net/11356/2068"
+TAGSETDOC "https://universaldependencies.org/guidelines.html"
+
+PATH "/data/manatee-data/pressmint10_cz/"
+
+VERTICAL "| zcat /data/vert/PressMint-CZ.1.0.vert.gz"
+
+DOCSTRUCTURE text
+MAXDETAIL 10000
+
+SUBCORPATTRS "text.id|text.year,text.newspaper|text.article|text.date,text.publisher|text.volume|text.issue"
+FULLREF "text.article,text.newspaper,text.date,text.publisher,text.volume,text.issue,text.source_url,text.id,p.id"
+SHORTREF "=text.year,=text.newspaper"
+
+STRUCTURE text {
+    ATTRIBUTE id {
+      TYPE "UNIQUE"
+    }
+    ATTRIBUTE lang
+    ATTRIBUTE date
+    ATTRIBUTE year
+    ATTRIBUTE newspaper {
+      MULTISEP "÷"
+    }
+    ATTRIBUTE publisher {
+      MULTISEP "÷"
+      DEFAULTVALUE "-"
+    }
+    ATTRIBUTE volume {
+      DEFAULTVALUE "-"
+    }
+    ATTRIBUTE issue {
+      DEFAULTVALUE "-"
+    }
+    ATTRIBUTE source_url
+}
+
+STRUCTURE p {
+    ATTRIBUTE id {
+      TYPE "UNIQUE"
+    }
+    ATTRIBUTE lang
+    DISPLAYTAG 0
+    DISPLAYBEGIN " ¶ "
+}
+
+STRUCTURE s {
+    ATTRIBUTE id {
+      LABEL "Sentence ID"
+      TYPE "UNIQUE"
+    }
+    DISPLAYTAG 0
+}
+
+STRUCTURE name {
+    ATTRIBUTE type
+    DISPLAYTAG 0
+    DISPLAYBEGIN "[%(type):"
+    DISPLAYEND "]"
+}
+
+STRUCTURE g {
+    DISPLAYTAG 0
+    DISPLAYBEGIN "_EMPTY_"
+}
+
+ATTRIBUTE word {
+    TYPE "FD_FGD"
+}
+ATTRIBUTE lc {
+	LABEL	"word (lowercase)"
+	DYNAMIC  utf8lowercase
+	DYNLIB   internal
+	ARG1     "C"
+	FUNTYPE  s
+	FROMATTR word
+	DYNTYPE  index
+	TRANSQUERY	yes
+}
+ATTRIBUTE norm {
+	TYPE "FD_FGD"
+	LABEL "Modernised words"
+        MULTIVALUE yes
+        MULTISEP "|"
+}
+
+ATTRIBUTE lemma {
+	TYPE "FD_FGD"
+        MULTIVALUE yes
+        MULTISEP "|"
+}
+ATTRIBUTE lemma_lc {
+	DYNAMIC     "utf8lowercase"
+	DYNLIB      "internal"
+	ARG1        "C"
+	FUNTYPE     "s"
+	FROMATTR    "lemma"
+	DYNTYPE     "freq"
+	TRANSQUERY  "yes"
+}
+ATTRIBUTE pos {
+	TYPE "FD_FGD"
+        LABEL   "UD PoS tag"
+        MULTIVALUE yes
+        MULTISEP "|"
+}
+ATTRIBUTE feats {
+	TYPE "FD_FGD"
+        LABEL   "UD features"
+        MULTIVALUE yes
+        MULTISEP " "
+}
