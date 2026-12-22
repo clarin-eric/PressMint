@@ -69,7 +69,7 @@
     <xsl:apply-templates mode="plain"/>
   </xsl:template>
   <!-- do not print hyphen-->
-  <xsl:template mode="plain" match="tei:pc[@force and not(@msd)]">
+  <xsl:template mode="plain" match="tei:pc[@force]">
     <xsl:message>WARN: hyphen outside token</xsl:message>
   </xsl:template>
   <xsl:template mode="plain" match="tei:w | tei:pc">
@@ -89,7 +89,7 @@
     <xsl:apply-templates mode="text-extract"/>
   </xsl:template>
   <!-- do not print hyphen-->
-  <xsl:template mode="text-extract" match="tei:pc[@force and not(@msd)]"/>
+  <xsl:template mode="text-extract" match="tei:pc[@force = 'weak']"/>
 
   <xsl:template match="tei:note | tei:desc">
     <!-- We just ignore these (and parents of desc), is there anything else we could do? -->
@@ -108,7 +108,10 @@
     <xsl:apply-templates mode="number" select="tei:w[last()]"/>
     <xsl:text>&#9;</xsl:text>
     <!-- 2/FORM -->
-    <xsl:value-of select="normalize-space(.)"/>
+    <xsl:variable name="norm-token">
+      <xsl:apply-templates mode="norm-token" select="./node()"/>
+    </xsl:variable>
+    <xsl:value-of select="normalize-space($norm-token)"/>
     <xsl:text>&#9;</xsl:text>
     <!-- 3/LEMMA -->
     <xsl:text>_&#9;</xsl:text>
@@ -134,7 +137,7 @@
   </xsl:template>
   
   <xsl:template match="tei:pc[@force and not(@msd)]">
-    <xsl:if test="./following-sibling::tei:lb">
+    <xsl:if test="not(following-sibling::tei:lb)">
       <xsl:message select="concat('WARN: hyphenation ',text(),' not followed by lb')"/>
     </xsl:if>
   </xsl:template>
@@ -150,7 +153,10 @@
         <xsl:value-of select="@norm"/>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:value-of select="text()"/>
+        <xsl:variable name="norm-token">
+          <xsl:apply-templates mode="norm-token" select="./node()"/>
+        </xsl:variable>
+        <xsl:value-of select="normalize-space($norm-token)"/>
       </xsl:otherwise>
     </xsl:choose>
     <xsl:text>&#9;</xsl:text>
