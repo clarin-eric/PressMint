@@ -88,7 +88,9 @@ make-1-ana:
 test-sample:
 	$s outDir=${OUTPUTS}/PressMint-${CORPUS} -xsl:../Scripts/corpus2sample.xsl ${OUTPUTS}/PressMint-${CORPUS}.TEI/PressMint-${CORPUS}.xml
 
-test-text:
+test-text1:
+	$s -xsl:../Scripts/pressmint-tei2text.xsl ${HERE}/Test/test.ana.xml > Test/test.txt
+test-text2:
 	../Scripts/pressmintp-tei2text.pl -jobs 2 -in ${OUTPUTS}/PressMint-${CORPUS}.TEI -out Test
 test-meta:
 	$s out-lang=en meta=${OUTPUTS}/PressMint-${CORPUS}.TEI/PressMint-${CORPUS}.xml -xsl:../Scripts/pressmint2meta.xsl \

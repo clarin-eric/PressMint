@@ -9,6 +9,8 @@
 
   <xsl:output method="text"/>
   
+  <xsl:import href="pressmint-lib.xsl"/>
+  
   <!-- Element corresponds to one line -->
   <xsl:param name="element">p</xsl:param>
 
@@ -39,7 +41,11 @@
 
   <xsl:template match="tei:w | tei:pc">
     <xsl:message select="concat('DEBUG2: ', local-name())"/>
-    <xsl:value-of select="normalize-space(.)"/> <!-- space normalization fixes indentation inside orthographical tokes -->
+    <xsl:variable name="norm-token">
+      <xsl:apply-templates mode="norm-token" select="./node()"/>
+    </xsl:variable>
+    <!-- space normalization fixes indentation inside orthographical tokes -->
+    <xsl:value-of select="normalize-space($norm-token)"/>
     <xsl:if test="not(@join = 'right')">
       <xsl:text>&#32;</xsl:text>
     </xsl:if>
