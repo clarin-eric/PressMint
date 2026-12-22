@@ -80,7 +80,7 @@
     <xsl:text>&#10;</xsl:text>
   </xsl:template>
   
-  <xsl:template match="tei:pb"/>
+  <xsl:template match="tei:pb | tei:lb"/>
   
   <!-- Conflate head, note into <note> -->
   <xsl:template match="tei:head | tei:note">
@@ -156,11 +156,23 @@
     </w>
    We do not cover this case!
   -->
+  
+  <xsl:template mode="norm-token" match="tei:lb"/>
+  <xsl:template mode="norm-token" match="tei:pc[@force = 'weak']"/>
+  <xsl:template mode="norm-token" match="tei:pc[@force = 'strong']">
+    <xsl:value-of select="."/>
+  </xsl:template>
+  <xsl:template mode="norm-token" match="tei:w">
+    <xsl:value-of select="."/>
+  </xsl:template>
 
   <!-- TOKENS -->
   <xsl:template match="tei:pc | tei:w">
     <!-- Output token -->
-    <xsl:value-of select="concat(normalize-space(.),'&#9;')"/>
+    <xsl:variable name="norm-token">
+      <xsl:apply-templates mode="norm-token" select="./node()"/>
+    </xsl:variable>
+    <xsl:value-of select="concat(normalize-space($norm-token),'&#9;')"/>
     <xsl:choose>
       <!-- For normalized words e.g.
         <w xml:id="u1.p1.s1.w18">abych
@@ -168,16 +180,16 @@
          <w xml:id="u1.p1.s1.w20" lemma="být" msd="UPosTag=AUX|Mood=Cnd" norm="bych"/>
         </w>
       -->
-      <xsl:when test="normalize-space(text()[1]) and (tei:w or tei:pc)">
+      <xsl:when test="normalize-space(text()[1]) and tei:w">
         <xsl:variable name="norms">
-          <xsl:for-each select="tei:w | tei:pc">
+          <xsl:for-each select="tei:w">
             <xsl:value-of select="@norm"/>
             <xsl:text>|</xsl:text>
           </xsl:for-each>
         </xsl:variable>
         <xsl:value-of select="concat(replace($norms, '\|$', ''),'&#9;')"/>
-        <xsl:variable name="toks">
-          <xsl:for-each select="tei:w | tei:pc">
+        <xsl:variable name="norm_words">
+          <xsl:for-each select="tei:w">
             <list>
               <xsl:for-each select="tokenize(et:output-annotations(.), '&#9;')">
                 <item>
@@ -187,10 +199,10 @@
             </list>
           </xsl:for-each>
         </xsl:variable>
-        <xsl:value-of select="et:join-annotations($toks)"/>
+        <xsl:value-of select="et:join-annotations($norm_words)"/>
         <xsl:if test="not(normalize-space($nosyntax))">
           <xsl:variable name="deps">
-            <xsl:for-each select="tei:w | tei:pc">
+            <xsl:for-each select="tei:w">
               <list>
                 <xsl:variable name="annots">
                   <xsl:call-template name="deps">
@@ -210,7 +222,7 @@
         </xsl:if>
       </xsl:when>
       <xsl:otherwise>
-        <xsl:value-of select="concat(., '&#9;', et:output-annotations(.))"/>
+        <xsl:value-of select="concat(normalize-space($norm-token),'&#9;', et:output-annotations(.))"/>
         <xsl:if test="not(normalize-space($nosyntax))">
           <xsl:text>&#9;</xsl:text>
           <xsl:call-template name="deps"/>
