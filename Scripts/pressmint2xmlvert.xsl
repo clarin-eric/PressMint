@@ -156,15 +156,6 @@
     </w>
    We do not cover this case!
   -->
-  
-  <xsl:template mode="norm-token" match="tei:lb"/>
-  <xsl:template mode="norm-token" match="tei:pc[@force = 'weak']"/>
-  <xsl:template mode="norm-token" match="tei:pc[@force = 'strong']">
-    <xsl:value-of select="."/>
-  </xsl:template>
-  <xsl:template mode="norm-token" match="tei:w">
-    <xsl:value-of select="."/>
-  </xsl:template>
 
   <!-- TOKENS -->
   <xsl:template match="tei:pc | tei:w">

@@ -129,6 +129,17 @@
     <xsl:value-of select="."/>
   </xsl:template>
 
+  <!-- Normalize token to take into account possibly hyphen and lb -->
+  <xsl:template mode="norm-token" match="tei:lb"/>
+  <xsl:template mode="norm-token" match="tei:pc[@force = 'weak']"/>
+  <xsl:template mode="norm-token" match="tei:pc[@force = 'strong']">
+    <xsl:value-of select="."/>
+  </xsl:template>
+  <xsl:template mode="norm-token" match="tei:w | tei:pc">
+    <xsl:value-of select="."/>
+  </xsl:template>
+
+
   <!-- NAMED TEMPLATES -->
 
   <!-- FUNCTIONS -->

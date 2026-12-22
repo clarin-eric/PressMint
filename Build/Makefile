@@ -96,12 +96,12 @@ test-meta:
 	$s out-lang=en meta=${OUTPUTS}/PressMint-${CORPUS}.TEI/PressMint-${CORPUS}.xml -xsl:../Scripts/pressmint2meta.xsl \
 	${HERE}/Test/test.ana.xml > Test/test.ana.tsv
 test-vert:
-	$s meta=${OUTPUTS}/PressMint-SI.TEI.ana/PressMint-SI.ana.xml \
+	$s meta=${HERE}/Test/PressMint-CZ.ana.xml \
 	-xsl:../Scripts/pressmint2xmlvert.xsl  ${HERE}/Test/test.ana.xml > Test/test.vert
 test-conll2:
 	../Scripts/pressmintp2conllu.pl -jobs 1 -in ${HERE}/Distro/PressMint-${CORPUS}.TEI.ana -out ${HERE}/Test
 test-conll1:
-	$s meta=${OUTPUTS}/PressMint-SI.TEI.ana/PressMint.ana.xml \
+	$s meta=${HERE}/Test/PressMint-CZ.ana.xml \
 	-xsl:../Scripts/pressmint2conllu.xsl ${HERE}/Test/test.ana.xml > Test/test.conllu
 test-valid:
 	${FINALIZE} -valid -codes ${CORPUS} -in ${OUTPUTS} -out ${OUTPUTS}
